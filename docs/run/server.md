@@ -26,9 +26,9 @@ Like all Flowpipe commands, `flowpipe server` will load the mod from the current
 flowpipe server --mod-location ~/my_flowpipe_mod
 ```
 
-By default, Flowpipe will listen on all network interfaces, but you can pass `--listen local` if you only want to listen on the loopback addresses:
+By default, Flowpipe listens on `localhost` only. You can pass `--listen network` to listen on all network interfaces instead. See [Run Flowpipe as a shared server](#run-flowpipe-as-a-shared-server) first:
 ```bash
-flowpipe server --listen local
+flowpipe server --listen network
 ```
 
 Flowpipe listens on port 7103 by default, but you can use the `--port` argument to use a different one:
@@ -60,4 +60,49 @@ flowpipe server --workspace my_server
 and when you run other Flowpipe commands against that server:
 ```bash
 flowpipe trigger list --workspace my_server
+```
+
+## Run Flowpipe as a shared server
+
+The Flowpipe API has no authentication. Anyone who can reach the server can run pipelines and read variables. This is why the server listens on `localhost` only by default.
+
+To let other machines reach the server, set `--listen network` (or `FLOWPIPE_LISTEN=network`). Flowpipe prints a warning when you do. Restrict access with a firewall or a proxy.
+
+```bash
+flowpipe server --listen network
+```
+
+### Run behind a proxy
+
+If a reverse proxy serves Flowpipe under its own name, add that name with `--allowed-hosts` (or `FLOWPIPE_ALLOWED_HOSTS`). It applies with `--listen local`. `localhost` and loopback IP addresses are always allowed. A name that starts with a dot, such as `.example.com`, also matches its subdomains.
+
+```bash
+flowpipe server --allowed-hosts flowpipe.example.com
+```
+
+Flowpipe rejects control API requests from web pages on other sites.
+
+### Expose only the public paths
+
+Some Flowpipe features need to be reachable from outside, such as webhooks, forms and Slack. These paths are public. Each one is guarded by a hash in the URL. They are under `/api/latest/` and `/api/v0/`:
+
+| Path | Used for
+|-|-
+| `hook/*` | HTTP triggers
+| `form/*` | Input forms
+| `integration/slack/*` | Slack integration
+| `integration/msteams/*` | Microsoft Teams integration
+| `service` | Service endpoint
+
+The static `/form/*` UI is also public.
+
+Keep every other `/api/` path private. Those paths run pipelines and return variables, and they have no authentication.
+
+### Use a tunnel
+
+A tunnel such as [ngrok](https://ngrok.com/) works with the default settings. Point the tunnel at `http://localhost:7103`, and set `--base-url` to the tunnel URL:
+
+```bash
+ngrok http 7103
+flowpipe server --base-url https://0000-1111-2222.ngrok-free.app
 ```
