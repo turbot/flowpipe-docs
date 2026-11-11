@@ -115,6 +115,7 @@
         "label": "Environment Variables",
         "link": "reference/env-vars",
         "items": [
+          "reference/env-vars/flowpipe_allowed_hosts",
           "reference/env-vars/flowpipe_base_url",
           "reference/env-vars/flowpipe_config_path",
           "reference/env-vars/flowpipe_host",
