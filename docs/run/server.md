@@ -84,7 +84,7 @@ Flowpipe rejects control API requests from web pages on other sites.
 
 ### Expose only the public paths
 
-Some Flowpipe features need to be reachable from outside, such as webhooks, forms and Slack. These paths are public. Each one is guarded by a hash in the URL. They are under `/api/latest/` and `/api/v0/`:
+Some Flowpipe features need to be reachable from outside, such as webhooks, forms and Slack. These paths are public. They are under `/api/latest/` and `/api/v0/`:
 
 | Path | Used for
 |-|-
@@ -92,9 +92,9 @@ Some Flowpipe features need to be reachable from outside, such as webhooks, form
 | `form/*` | Input forms
 | `integration/slack/*` | Slack integration
 | `integration/msteams/*` | Microsoft Teams integration
-| `service` | Service endpoint
+| `service` | Health check
 
-The static `/form/*` UI is also public.
+A hash in the URL guards each `hook`, `form`, `integration/slack` and `integration/msteams` path. The `service` path only reports that the server is up. The static `/form/*` UI is also public.
 
 Keep every other `/api/` path private. Those paths run pipelines and return variables, and they have no authentication.
 
