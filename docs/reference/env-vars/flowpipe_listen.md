@@ -22,4 +22,4 @@ When `flowpipe server` runs, listen on all IP addresses:
 export FLOWPIPE_LISTEN=network
 ```
 
-The Flowpipe API has no authentication. When you use `network`, the server prints a warning. Use a firewall or a proxy to restrict access. See [Run Flowpipe as a shared server](/docs/run/server#run-flowpipe-as-a-shared-server).
+The Flowpipe API has no authentication. When you use `network`, the server prints a warning. Use a firewall to limit who can reach the port. See [Run Flowpipe as a shared server](/docs/run/server#run-flowpipe-as-a-shared-server).

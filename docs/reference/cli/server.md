@@ -50,7 +50,7 @@ Start Flowpipe on `localhost` only
 flowpipe server  --listen local
 ```
 
-Start Flowpipe on all network interfaces. The API has no authentication, so use a firewall or a proxy to limit access. See [Run Flowpipe as a shared server](/docs/run/server#run-flowpipe-as-a-shared-server).
+Start Flowpipe on all network interfaces. The API has no authentication, so use a firewall to limit who can reach the port. See [Run Flowpipe as a shared server](/docs/run/server#run-flowpipe-as-a-shared-server).
 ```bash
 flowpipe server --listen network
 ```

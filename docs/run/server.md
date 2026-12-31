@@ -66,7 +66,7 @@ flowpipe trigger list --workspace my_server
 
 The Flowpipe API has no authentication. Anyone who can reach the server can run pipelines and read variables. This is why the server listens on `localhost` only by default.
 
-To let other machines reach the server, set `--listen network` (or `FLOWPIPE_LISTEN=network`). Flowpipe prints a warning when you do. Restrict access with a firewall or a proxy.
+To let other machines reach the server, set `--listen network` (or `FLOWPIPE_LISTEN=network`). Flowpipe prints a warning when you do. Use a firewall so that only machines you trust can reach the Flowpipe port.
 
 ```bash
 flowpipe server --listen network
@@ -74,7 +74,7 @@ flowpipe server --listen network
 
 ### Run behind a proxy
 
-These settings are for a proxy on the same machine as Flowpipe. A proxy on another machine also needs `--listen network` on the server.
+These settings are for a proxy on the same machine as Flowpipe. A proxy on another machine also needs `--listen network` on the server, and a firewall that lets only the proxy reach the Flowpipe port. Without the firewall, anyone can go around the proxy and its login.
 
 If the proxy only serves webhooks, forms, Slack or Teams, the default settings work. Send only the [public paths](#expose-only-the-public-paths) to Flowpipe.
 
