@@ -10,7 +10,7 @@ A Flowpipe `workspace` is a "profile" that allows you to define options for runn
 
 workspace "my_server" {
   host          = "local"
-  listen        = "network"
+  listen        = "local"
   port          = 7103
   update_check  = false
   memory_max_mb = 2048
@@ -36,7 +36,7 @@ To learn more, see **[Managing Workspaces →](/docs/run/workspaces)**
 | `base_url`          | `http://localhost:7103`      | Set the [base URL](/docs/reference/env-vars/flowpipe_base_url) to use for [triggers](/docs/flowpipe-hcl/trigger) and [integrations](/docs/reference/config-files/integration).  This is the base URL that Flowpipe advertises when it interacts with external systems to allow them to call back to Flowpipe.  This may include the DNS or IP address of the system on which you are running Flowpipe, or it may be a reverse proxy such as [ngrok](https://ngrok.com/).
 | `host`              | none                         | Set the remote Flowpipe API host to connect to.  This allows you to run Flowpipe commands against a flowpipe host instead of the current working directory.
 | `input`             | `true`                       | Enable/Disable interactive prompts for missing variables.  To disable prompts and fail on missing variables, set it to `false`. This is useful when running from scripts.   <br /> <br /> CLI: `--input`
-| `listen`            | `network`                    | Specifies the IP addresses on which `flowpipe server` will listen for connections from clients. Currently supported values are `local` (localhost only) or `network` (all IP addresses).
+| `listen`            | `local`                      | Specifies the IP addresses on which `flowpipe server` will listen for connections from clients. Currently supported values are `local` (localhost only) or `network` (all IP addresses).
 | `log_level`         | off                          | Set the logging output level
 | `max_concurrency_container` | `25` | Set the maximum number of `container` step instances that can execute concurrently across all pipeline instances.
 | `max_concurrency_function`  | `50` | Set the maximum number of `function` step instances that can execute concurrently across all pipeline instances.
@@ -109,7 +109,7 @@ except using an underscore in place of a dash:
 
 workspace "server" {
   host          = "local"
-  listen        = "network"
+  listen        = "local"
   port          = 7103
   update_check  = false
   memory_max_mb = 2048
@@ -122,7 +122,7 @@ workspace "local_01" {
   input                     = true
   host                      = "http://localhost:7103"
   port                      = 7103
-  listen                    = local
+  listen                    = "local"
   update_check              = true
   telemetry                 = "info"
   log_level                 = "info"

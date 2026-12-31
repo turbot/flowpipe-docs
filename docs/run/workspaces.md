@@ -17,7 +17,7 @@ workspace "default" {
 
 workspace "local_server" {
   host          = "local"
-  listen        = "network"
+  listen        = "local"
   port          = 7103
   input         = false
   memory_max_mb = 2048
@@ -33,7 +33,7 @@ and [easily switch between them](#using-workspaces) using the `--workspace` argu
 environment variable:
 
 ```bash
-flowpipe server start --workspace local_server
+flowpipe server --workspace local_server
 flowpipe pipeline run my_pipeline --workspace local_server
 flowpipe pipeline list --workspace remote_server
 flowpipe pipeline run remote_pipeline --workspace remote_server
@@ -73,7 +73,7 @@ workspace "prod" {
   log_level    = "info"
   input        = false
   update_check = false
-  host         = local
+  host         = "local"
 }
 ```
 
