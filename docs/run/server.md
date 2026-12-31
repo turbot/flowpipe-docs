@@ -82,6 +82,8 @@ To use the rest of the API through a proxy, add the name of the proxy with `--al
 flowpipe server --allowed-hosts flowpipe.example.com
 ```
 
+Some proxies, such as nginx, change the `Host` header to `localhost` by default. Flowpipe then accepts every request from the proxy as a local one, even without `--allowed-hosts`. Send only the public paths to Flowpipe, or require a login.
+
 `--allowed-hosts` applies with `--listen local`. `localhost` and loopback IP addresses are always allowed. A name that starts with a dot, such as `.example.com`, also matches its subdomains.
 
 Flowpipe rejects requests that change something, such as a pipeline run, when they come from a web page on another site.
@@ -116,4 +118,4 @@ In another terminal, start the server with the tunnel URL as the base URL:
 flowpipe server --base-url https://0000-1111-2222.ngrok-free.app
 ```
 
-Webhooks, forms, Slack and Teams work through the tunnel, and Flowpipe rejects other API requests that use the tunnel's name. Do not set the tunnel or a proxy to change the `Host` header to `localhost`. Flowpipe then accepts those requests as local ones, and anyone with the URL can run your pipelines.
+Webhooks, forms, Slack and Teams work through the tunnel, and Flowpipe rejects other API requests that use the tunnel's name. Do not set the tunnel to change the `Host` header to `localhost`. If you do, anyone with the URL can run your pipelines.
