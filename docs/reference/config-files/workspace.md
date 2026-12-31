@@ -10,7 +10,7 @@ A Flowpipe `workspace` is a "profile" that allows you to define options for runn
 
 workspace "my_server" {
   host          = "local"
-  listen        = "network"
+  listen        = "local"
   port          = 7103
   update_check  = false
   memory_max_mb = 2048
@@ -109,7 +109,7 @@ except using an underscore in place of a dash:
 
 workspace "server" {
   host          = "local"
-  listen        = "network"
+  listen        = "local"
   port          = 7103
   update_check  = false
   memory_max_mb = 2048
@@ -122,7 +122,7 @@ workspace "local_01" {
   input                     = true
   host                      = "http://localhost:7103"
   port                      = 7103
-  listen                    = local
+  listen                    = "local"
   update_check              = true
   telemetry                 = "info"
   log_level                 = "info"

@@ -17,7 +17,7 @@ workspace "default" {
 
 workspace "local_server" {
   host          = "local"
-  listen        = "network"
+  listen        = "local"
   port          = 7103
   input         = false
   memory_max_mb = 2048

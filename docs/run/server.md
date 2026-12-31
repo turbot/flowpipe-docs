@@ -45,9 +45,9 @@ Often it is simpler to manage all of these settings with a [workspace](/docs/run
 
 ```hcl
 workspace "my_server" {
-  listen = local
+  listen = "local"
   port   = 7104
-  host   = http://localhost:7104
+  host   = "http://localhost:7104"
   watch  = false
 }
 ```
@@ -74,13 +74,17 @@ flowpipe server --listen network
 
 ### Run behind a proxy
 
-If a reverse proxy serves Flowpipe under its own name, add that name with `--allowed-hosts` (or `FLOWPIPE_ALLOWED_HOSTS`). It applies with `--listen local`. `localhost` and loopback IP addresses are always allowed. A name that starts with a dot, such as `.example.com`, also matches its subdomains.
+If the proxy only serves webhooks, forms, Slack or Teams, the default settings work. Send only the [public paths](#expose-only-the-public-paths) to Flowpipe.
+
+To use the rest of the API through a proxy, add the name of the proxy with `--allowed-hosts` (or `FLOWPIPE_ALLOWED_HOSTS`). **The proxy must then require a login.** Without one, anyone who can reach the proxy can run pipelines and read variables.
 
 ```bash
 flowpipe server --allowed-hosts flowpipe.example.com
 ```
 
-Flowpipe rejects control API requests from web pages on other sites.
+`--allowed-hosts` applies with `--listen local`. `localhost` and loopback IP addresses are always allowed. A name that starts with a dot, such as `.example.com`, also matches its subdomains.
+
+Flowpipe rejects requests that change something, such as a pipeline run, when they come from a web page on another site.
 
 ### Expose only the public paths
 
@@ -100,9 +104,16 @@ Keep every other `/api/` path private. Those paths run pipelines and return vari
 
 ### Use a tunnel
 
-A tunnel such as [ngrok](https://ngrok.com/) works with the default settings. Point the tunnel at `http://localhost:7103`, and set `--base-url` to the tunnel URL:
+A tunnel such as [ngrok](https://ngrok.com/) works with the default settings. Start the tunnel on the Flowpipe port:
 
 ```bash
 ngrok http 7103
+```
+
+In another terminal, start the server with the tunnel URL as the base URL:
+
+```bash
 flowpipe server --base-url https://0000-1111-2222.ngrok-free.app
 ```
+
+Webhooks, forms, Slack and Teams work through the tunnel, and Flowpipe rejects other API requests that use the tunnel's name. Do not set the tunnel or a proxy to change the `Host` header to `localhost`. Flowpipe then accepts those requests as local ones, and anyone with the URL can run your pipelines.

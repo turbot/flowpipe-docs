@@ -18,7 +18,7 @@ flowpipe server
 
 | Flag | Description
 |-|-
-| `--allowed-hosts string` | Set the host names of the server besides `localhost`, as a comma-separated list; `.example.com` also matches subdomains. Set it when you reach the server through a proxy or by another name. See [FLOWPIPE_ALLOWED_HOSTS](/docs/reference/env-vars/flowpipe_allowed_hosts).
+| `--allowed-hosts string` | Set the host names of the server besides `localhost`, as a comma-separated list; `.example.com` also matches subdomains. Set it to use the API through a proxy. The API has no authentication, so the proxy must require a login. Webhooks, forms, Slack and Teams do not need it. See [FLOWPIPE_ALLOWED_HOSTS](/docs/reference/env-vars/flowpipe_allowed_hosts).
 | `--base-url`         | Set the [base URL](/docs/reference/env-vars/flowpipe_base_url) to use for [triggers](/docs/flowpipe-hcl/trigger) and [integrations](/docs/reference/config-files/integration).  This is the base URL that Flowpipe advertises when it interacts with external systems to allow them to call back to Flowpipe.  This may include the DNS or IP address of the system on which you are running Flowpipe, or it may be a reverse proxy such as [ngrok](https://ngrok.com/) (default `http://localhost:7103`).
 | `--listen string`   | Accept connections from `local` (localhost only) or `network` (all interfaces / IP addresses) (default `local`).
 | `--port int`        | Web server port (default `7103`).
@@ -55,7 +55,7 @@ Start Flowpipe on all network interfaces. The API has no authentication, so use 
 flowpipe server --listen network
 ```
 
-Start Flowpipe behind a proxy that serves it at `https://flowpipe.example.com`
+Start Flowpipe behind a proxy that requires a login and serves the API at `https://flowpipe.example.com`. See [Run behind a proxy](/docs/run/server#run-behind-a-proxy).
 ```bash
 flowpipe server --allowed-hosts flowpipe.example.com
 ```
