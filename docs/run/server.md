@@ -74,6 +74,8 @@ flowpipe server --listen network
 
 ### Run behind a proxy
 
+These settings are for a proxy on the same machine as Flowpipe. A proxy on another machine also needs `--listen network` on the server.
+
 If the proxy only serves webhooks, forms, Slack or Teams, the default settings work. Send only the [public paths](#expose-only-the-public-paths) to Flowpipe.
 
 To use the rest of the API through a proxy, add the name of the proxy with `--allowed-hosts` (or `FLOWPIPE_ALLOWED_HOSTS`). **The proxy must then require a login.** Without one, anyone who can reach the proxy can run pipelines and read variables.
@@ -86,7 +88,7 @@ Some proxies, such as nginx, change the `Host` header to `localhost` by default.
 
 `--allowed-hosts` applies with `--listen local`. `localhost` and loopback IP addresses are always allowed. A name that starts with a dot, such as `.example.com`, also matches its subdomains.
 
-Flowpipe rejects requests that change something, such as a pipeline run, when they come from a web page on another site.
+Flowpipe rejects API requests that change something, such as a pipeline run, when they come from a web page on another site. This does not apply to the public paths below, where the hash in the URL is the guard.
 
 ### Expose only the public paths
 
@@ -106,7 +108,7 @@ Keep every other `/api/` path private. Those paths run pipelines and return vari
 
 ### Use a tunnel
 
-A tunnel such as [ngrok](https://ngrok.com/) works with the default settings. Start the tunnel on the Flowpipe port:
+A tunnel such as [ngrok](https://ngrok.com/) works with the default settings. Use an HTTP tunnel, not a TCP or SSH one: with those, the caller can send `Host: localhost` and use the whole API. Start the tunnel on the Flowpipe port:
 
 ```bash
 ngrok http 7103
